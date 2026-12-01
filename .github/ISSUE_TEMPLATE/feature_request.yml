@@ -12,7 +12,7 @@ body:
     attributes:
       label: Neurobagel tool
       description: |
-        What Neurobagel tool(s) do you want to see the feature in?
+        Which Neurobagel tool(s) do you want to see the feature in?
       options:
         - Query tool
         - Node API

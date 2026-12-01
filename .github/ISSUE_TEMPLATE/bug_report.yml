@@ -12,7 +12,7 @@ body:
     attributes:
       label: Neurobagel tool
       description: |
-        What Neurobagel tool(s) did you encounter the bug in?
+        Which Neurobagel tool(s) did you encounter the bug in?
       options:
         - Query tool
         - Node API
