@@ -576,10 +576,9 @@ describe('Regression Tests', () => {
         method: 'GET',
         url: '/imaging-modalities',
       },
-      (req) => {
-        req.on('response', (res) => {
-          res.setDelay(3500);
-        });
+      {
+        body: imagingModalityOptions,
+        delay: 3500,
       }
     ).as('delayedImagingModalities');
 
