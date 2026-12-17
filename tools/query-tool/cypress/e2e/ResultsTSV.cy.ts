@@ -11,8 +11,14 @@ import {
   imagingModalityOptions,
 } from '../fixtures/mocked-responses';
 
+let startedAt: number;
+
+beforeEach(() => {
+  startedAt = Date.now();
+});
+
 function readLatestFile(pattern: string) {
-  return cy.task('getLatestFile', pattern).then((filePath) => {
+  return cy.task('getLatestFile', { pattern, startedAt }).then((filePath) => {
     if (!filePath) {
       throw new Error(`No file found for pattern: ${pattern}`);
     }
