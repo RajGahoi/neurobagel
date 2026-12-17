@@ -4,7 +4,9 @@ describe('Error Boundary Regression Test', () => {
   it('Should catch application crashes with the Custom Error Boundary', () => {
     cy.visit('/');
     cy.get('[data-cy="close-auth-dialog-button"]').click();
-    cy.intercept('POST', '**/datasets', missingFieldsResponse).as('postQuery');
+    cy.intercept({ method: 'POST', pathname: '**/datasets' }, missingFieldsResponse).as(
+      'postQuery'
+    );
 
     // Ignore uncaught exceptions to allow debugging of what is rendered
     cy.on('uncaught:exception', () => false);
